@@ -4,8 +4,7 @@ import chromadb
 import acruxcore as acrux
 from dotenv import load_dotenv
 
-from ingestion_pipeline import get_embedding  # only reuse this -- same embedding model as indexing
-
+from ingestion_pipeline import get_embedding 
 load_dotenv()
 
 CHROMA_PATH = "chroma_store"
@@ -14,7 +13,7 @@ COLLECTION_NAME = "uet_mardan_prospectus"
 
 @acrux.tool
 async def search_docs(query: str) -> str:
-    """Searches the UET Mardan undergraduate prospectus for passages relevant to the query."""
+  
     client = chromadb.PersistentClient(path=CHROMA_PATH)
     collection = client.get_collection(COLLECTION_NAME)
     query_embedding = get_embedding(query)
