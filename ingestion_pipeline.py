@@ -8,10 +8,10 @@ from sentence_transformers import SentenceTransformer
 CHROMA_PATH = "chroma_store"
 COLLECTION_NAME = "uet_mardan_prospectus"
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
-CHUNK_SIZE = 1000       # characters per chunk
-CHUNK_OVERLAP = 150     # characters shared between consecutive chunks
+CHUNK_SIZE = 1000      
+CHUNK_OVERLAP = 150   
 
-_model = None  # lazy-loaded singleton so importing this module doesn't load the model
+_model = None 
 
 
 def _get_model() -> SentenceTransformer:
