@@ -22,12 +22,12 @@ def _get_model() -> SentenceTransformer:
 
 
 def get_embedding(text: str) -> list[float]:
-    """Embeds a single string. Used both at index time and at query time."""
+   
     return _get_model().encode(text).tolist()
 
 
 def extract_pages(pdf_path: str) -> list[tuple[int, str]]:
-    """Returns a list of (page_number, page_text) for every non-empty page."""
+  
     reader = PdfReader(pdf_path)
     pages = []
     for i, page in enumerate(reader.pages, start=1):
@@ -39,7 +39,7 @@ def extract_pages(pdf_path: str) -> list[tuple[int, str]]:
 
 
 def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
-    """Splits text into overlapping chunks, breaking on sentence boundaries where possible."""
+    """Splits text into overlapping chunks"""
     if len(text) <= chunk_size:
         return [text]
 
